@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+backend/generated/
+corpus/raw/
+corpus/processed/
+.DS_Store
