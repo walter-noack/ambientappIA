@@ -2,12 +2,15 @@ const express = require('express')
 const Organization = require('../models/Organization')
 const Session = require('../models/Session')
 const auth = require('../middleware/auth')
+const { authenticatedLimiter } = require('../middleware/rateLimit')
 const { generateEmbedding } = require('../services/embedding')
 const { retrieveChunks } = require('../services/rag')
 const { buildPrompt } = require('../services/promptBuilder')
 const { streamChat } = require('../services/anthropic')
+const { createDocument } = require('../services/documentService')
 
 const router = express.Router()
+const PLANS_WITH_DOCS = ['pro', 'whitelabel']
 
 const DOC_TRIGGERS = {
   politica: ['política ambiental', 'política de medio ambiente'],
@@ -27,7 +30,7 @@ function detectDocumentTrigger(message) {
   return null
 }
 
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, authenticatedLimiter, async (req, res) => {
   const { message, sessionId } = req.body
   if (!message) {
     return res.status(400).json({ error: 'message es requerido' })
@@ -52,9 +55,29 @@ router.post('/', auth, async (req, res) => {
   })
 
   const documentType = detectDocumentTrigger(message)
-  if (documentType && (org.plan === 'free' || org.plan === 'basic')) {
-    res.write(`data: ${JSON.stringify({ type: 'upgrade_required', documentType })}\n\n`)
-    res.write(`data: ${JSON.stringify({ type: 'done', sessionId: session._id.toString() })}\n\n`)
+  if (documentType) {
+    if (!PLANS_WITH_DOCS.includes(org.plan)) {
+      res.write(`data: ${JSON.stringify({ type: 'upgrade_required', documentType })}\n\n`)
+      res.write(`data: ${JSON.stringify({ type: 'done', sessionId: session._id.toString() })}\n\n`)
+      return res.end()
+    }
+
+    try {
+      session.messages.push({ role: 'user', content: message, timestamp: new Date(), chunksUsed: [] })
+      const doc = await createDocument({ org, session, type: documentType })
+      session.messages.push({
+        role: 'assistant',
+        content: `Generé el documento "${doc.title}". Puedes descargarlo desde el enlace de abajo.`,
+        timestamp: new Date(),
+        chunksUsed: []
+      })
+      await session.save()
+
+      res.write(`data: ${JSON.stringify({ type: 'document', documentId: doc._id, title: doc.title, pdfUrl: doc.pdfUrl, wordUrl: doc.wordUrl })}\n\n`)
+      res.write(`data: ${JSON.stringify({ type: 'done', sessionId: session._id.toString() })}\n\n`)
+    } catch (err) {
+      res.write(`data: ${JSON.stringify({ type: 'error', message: 'Error generando el documento' })}\n\n`)
+    }
     return res.end()
   }
 

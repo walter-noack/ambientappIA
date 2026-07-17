@@ -7,7 +7,7 @@ const morgan = require('morgan')
 
 const { validateEnv } = require('./config/env')
 const { connectDB } = require('./config/db')
-const { authenticatedLimiter, publicLimiter } = require('./middleware/rateLimit')
+const { publicLimiter } = require('./middleware/rateLimit')
 
 const authRoutes = require('./routes/auth')
 const orgRoutes = require('./routes/org')
@@ -30,9 +30,9 @@ app.use(express.json())
 app.get('/health', (req, res) => res.json({ status: 'ok' }))
 
 app.use('/api/auth', publicLimiter, authRoutes)
-app.use('/api/org', authenticatedLimiter, orgRoutes)
-app.use('/api/chat', authenticatedLimiter, chatRoutes)
-app.use('/api/documents', authenticatedLimiter, documentsRoutes)
+app.use('/api/org', orgRoutes)
+app.use('/api/chat', chatRoutes)
+app.use('/api/documents', documentsRoutes)
 
 app.use((err, req, res, next) => {
   console.error(err)

@@ -6,29 +6,14 @@ const Organization = require('../models/Organization')
 const Session = require('../models/Session')
 const DocumentModel = require('../models/Document')
 const auth = require('../middleware/auth')
-const { generateDocumentContent, renderPDF, renderWord } = require('../services/docgen')
+const { authenticatedLimiter, publicLimiter } = require('../middleware/rateLimit')
+const { createDocument, GENERATED_DIR } = require('../services/documentService')
 
 const router = express.Router()
 
-const GENERATED_DIR = path.join(__dirname, '..', '..', 'generated')
-const EXPIRATION_HOURS = 48
 const PLANS_WITH_DOCS = ['pro', 'whitelabel']
 
-function summarizeSession(session) {
-  if (!session || !session.messages.length) return ''
-  return session.messages
-    .slice(-10)
-    .map((m) => `${m.role}: ${m.content}`)
-    .join('\n')
-}
-
-function signFileToken(documentId, fileType) {
-  return jwt.sign({ documentId, fileType }, process.env.JWT_SECRET, {
-    expiresIn: `${EXPIRATION_HOURS}h`
-  })
-}
-
-router.post('/generate', auth, async (req, res) => {
+router.post('/generate', auth, authenticatedLimiter, async (req, res) => {
   const { type, sessionId } = req.body
   if (!type) return res.status(400).json({ error: 'type es requerido' })
 
@@ -40,34 +25,7 @@ router.post('/generate', auth, async (req, res) => {
   }
 
   const session = sessionId ? await Session.findById(sessionId) : null
-  const sessionSummary = summarizeSession(session)
-
-  const contentMarkdown = await generateDocumentContent({ type, org, sessionSummary })
-  const title = contentMarkdown.split('\n').find((l) => l.trim())?.replace(/^#+\s*/, '') || type
-
-  const [pdfBuffer, wordBuffer] = await Promise.all([renderPDF(contentMarkdown), renderWord(contentMarkdown)])
-
-  const expiresAt = new Date(Date.now() + EXPIRATION_HOURS * 60 * 60 * 1000)
-
-  const doc = await DocumentModel.create({
-    organizationId: org._id,
-    sessionId: session?._id,
-    type,
-    title,
-    contentMarkdown,
-    expiresAt
-  })
-
-  fs.mkdirSync(GENERATED_DIR, { recursive: true })
-  fs.writeFileSync(path.join(GENERATED_DIR, `${doc._id}.pdf`), pdfBuffer)
-  fs.writeFileSync(path.join(GENERATED_DIR, `${doc._id}.docx`), wordBuffer)
-
-  const pdfToken = signFileToken(doc._id.toString(), 'pdf')
-  const wordToken = signFileToken(doc._id.toString(), 'docx')
-
-  doc.pdfUrl = `/api/documents/${doc._id}/file?type=pdf&token=${pdfToken}`
-  doc.wordUrl = `/api/documents/${doc._id}/file?type=docx&token=${wordToken}`
-  await doc.save()
+  const doc = await createDocument({ org, session, type })
 
   res.status(201).json({
     documentId: doc._id,
@@ -77,7 +35,7 @@ router.post('/generate', auth, async (req, res) => {
   })
 })
 
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, authenticatedLimiter, async (req, res) => {
   const doc = await DocumentModel.findById(req.params.id)
   if (!doc) return res.status(404).json({ error: 'Documento no encontrado' })
   if (doc.organizationId.toString() !== req.organizationId) {
@@ -86,7 +44,7 @@ router.get('/:id', auth, async (req, res) => {
   res.json(doc)
 })
 
-router.get('/:id/file', async (req, res) => {
+router.get('/:id/file', publicLimiter, async (req, res) => {
   const { type, token } = req.query
   if (!token || !['pdf', 'docx'].includes(type)) {
     return res.status(400).json({ error: 'Parámetros inválidos' })
