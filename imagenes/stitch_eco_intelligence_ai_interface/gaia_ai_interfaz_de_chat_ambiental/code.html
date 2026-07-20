@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaia AI | Sustainable Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fff8f4",
+                        "surface-container-high": "#eee7e1",
+                        "on-background": "#1e1b18",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#8cf5b2",
+                        "outline": "#6f7973",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e9e1db",
+                        "tertiary-fixed-dim": "#c6c7c6",
+                        "primary": "#004532",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#002116",
+                        "tertiary": "#3a3c3c",
+                        "surface-bright": "#fff8f4",
+                        "on-tertiary-container": "#c6c7c6",
+                        "surface-container": "#f4ece7",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "outline-variant": "#bec9c2",
+                        "primary-fixed": "#a6f2d1",
+                        "on-secondary-fixed": "#00210f",
+                        "surface-container-low": "#faf2ec",
+                        "on-secondary-fixed-variant": "#00522d",
+                        "inverse-primary": "#8bd6b6",
+                        "on-surface-variant": "#3f4944",
+                        "surface-variant": "#e9e1db",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#8bd6b6",
+                        "surface-dim": "#e0d9d3",
+                        "inverse-on-surface": "#f7efe9",
+                        "on-secondary-container": "#007241",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#33302c",
+                        "secondary-fixed-dim": "#73db9a",
+                        "primary-container": "#065f46",
+                        "tertiary-container": "#515353",
+                        "on-primary-fixed-variant": "#00513b",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface": "#1e1b18",
+                        "secondary-fixed": "#8ff8b4",
+                        "on-primary-container": "#8bd6b7",
+                        "surface": "#fff8f4",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary": "#006d3e",
+                        "surface-tint": "#1b6b51"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "code-sm": ["Geist Mono"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(190, 201, 194, 0.3);
+        }
+        .ai-pulse-gradient {
+            background: linear-gradient(90deg, #10b981, #8bd6b6, #10b981);
+            background-size: 200% 100%;
+            animation: pulse-wave 3s infinite linear;
+        }
+        @keyframes pulse-wave {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bec9c2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Gaia AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A professional user profile portrait in a soft-lit, modern office setting with natural greenery in the background. High-quality photography, clean light-mode aesthetic, and calming atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_xeTO_LkREhJ0sHQJiMJ3GHvrQ6YkGlAcMF6jVWeztazZJAbUn3dQc72DZp5f1BUa3Zq0SsIuS6Qt8EoY-gMrJVN_hHM1QrE3mqE6kDA7YD6yZ4bM9rKTvJLuU1lMfUnf72U0tOLJeh750wckfKBrWI5UqLLEifQcYwRhDCTAEpqockZB5Epx3kg3Wl1e8G3let7XvGaPyXCx0B8D-R0f1k-lx7hqwiCzKSZhIC960yIaek2avrlnPQ"/>
+</div>
+</div>
+</header>
+<div class="flex h-screen pt-16">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col pt-20 pb-8 bg-surface-container-low/70 backdrop-blur-lg border-r border-outline-variant/20 w-72 hidden md:flex">
+<div class="px-4 mb-8">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.98] shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Chat
+                </button>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar px-2 space-y-1">
+<p class="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-outline">Recientes</p>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-label-md">Chat History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high/40 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+<span class="font-label-md">Impact Metrics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high/40 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span class="font-label-md">Green Energy</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high/40 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-label-md">Saved Analysis</span>
+</a>
+</nav>
+<div class="mt-auto px-2 pt-4 border-t border-outline-variant/20">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high/40 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high/40 rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Chat Canvas -->
+<main class="flex-1 md:ml-72 flex flex-col relative overflow-hidden bg-background">
+<!-- Animated Background -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-12 space-y-12 max-w-container-max mx-auto w-full relative z-10">
+<!-- Welcome Section -->
+<section class="text-center pt-12">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-primary-container mb-6 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]">spa</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-primary max-w-2xl mx-auto mb-4 leading-tight">
+                        Hola, soy Gaia. ¿En qué podemos trabajar hoy por el planeta?
+                    </h2>
+</section>
+<!-- Suggestion Cards (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<button class="glass-panel p-6 rounded-3xl text-left hover:bg-surface-container-low transition-all duration-300 group">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container">restaurant_menu</span>
+</div>
+<p class="font-label-md text-on-surface font-semibold mb-1">Impacto Personal</p>
+<p class="text-on-surface-variant text-sm">Analiza el impacto de mi dieta</p>
+</button>
+<button class="glass-panel p-6 rounded-3xl text-left hover:bg-surface-container-low transition-all duration-300 group">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-primary-fixed">energy_savings_leaf</span>
+</div>
+<p class="font-label-md text-on-surface font-semibold mb-1">Eficiencia Energética</p>
+<p class="text-on-surface-variant text-sm">Optimiza mi consumo energético</p>
+</button>
+<button class="glass-panel p-6 rounded-3xl text-left hover:bg-surface-container-low transition-all duration-300 group">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed-dim flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-tertiary-fixed">token</span>
+</div>
+<p class="font-label-md text-on-surface font-semibold mb-1">Mercado Sostenible</p>
+<p class="text-on-surface-variant text-sm">Explica los bonos de carbono</p>
+</button>
+</section>
+<!-- Chat Stream Example -->
+<div class="space-y-8 pb-32">
+<!-- User Message -->
+<div class="flex justify-end">
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-none max-w-[80%] shadow-sm">
+<p class="font-body-md">Dame un resumen de las Energías Renovables en 2024 y cómo conectarlas con una API de monitoreo.</p>
+</div>
+</div>
+<!-- AI Message -->
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="flex-1 space-y-6">
+<div class="glass-panel p-6 rounded-2xl rounded-tl-none shadow-sm space-y-4">
+<h3 class="font-headline-md text-primary">Estado de las Energías Renovables (2024)</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                                    Para 2024, la capacidad instalada de energías renovables ha superado los récords anteriores, impulsada por la caída en los costos de almacenamiento térmico y fotovoltaico. Aquí tienes los datos clave:
+                                </p>
+<!-- Data Table -->
+<div class="overflow-x-auto rounded-xl border border-outline-variant/30">
+<table class="w-full text-sm text-left">
+<thead class="bg-surface-container-high/50 text-on-surface-variant font-label-md">
+<tr>
+<th class="px-4 py-3">Fuente</th>
+<th class="px-4 py-3">Crecimiento Est.</th>
+<th class="px-4 py-3">Región Líder</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr>
+<td class="px-4 py-3 font-medium">Solar PV</td>
+<td class="px-4 py-3">+32%</td>
+<td class="px-4 py-3 text-secondary font-bold">Asia-Pacífico</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium">Eólica Offshore</td>
+<td class="px-4 py-3">+18%</td>
+<td class="px-4 py-3 text-secondary font-bold">Europa del Norte</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium">Hidrógeno Verde</td>
+<td class="px-4 py-3">+110%</td>
+<td class="px-4 py-3 text-secondary font-bold">Global Sur</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-on-surface-variant">Para integrar estos datos en tiempo real, puedes usar nuestra API de métricas de sostenibilidad:</p>
+<!-- Dark Code Block -->
+<div class="bg-[#1C1917] p-6 rounded-xl font-code-sm text-sm overflow-x-auto border border-white/10">
+<div class="flex justify-between mb-4 border-b border-white/5 pb-2">
+<span class="text-[#bec9c2]/50">api_integration.py</span>
+<span class="text-secondary font-bold">Python</span>
+</div>
+<pre class="text-[#bec9c2]"><code class="language-python"><span class="text-[#8bd6b6]">import</span> gaia_api
+
+<span class="text-[#8bd6b6]">client</span> = gaia_api.Client(api_key=<span class="text-[#8cf5b2]">"ENV_PROD_2024"</span>)
+
+<span class="text-[#6f7973]"># Obtener métricas de red eléctrica en tiempo real</span>
+metrics = <span class="text-[#8bd6b6]">client</span>.renewable_flow.get_latest(
+    region=<span class="text-[#8cf5b2]">"Europe/North"</span>,
+    sources=[<span class="text-[#8cf5b2]">"wind"</span>, <span class="text-[#8cf5b2]">"solar"</span>]
+)
+
+<span class="text-[#8bd6b6]">print</span>(f<span class="text-[#8cf5b2]">"Intensidad de carbono: {metrics.carbon_intensity}g/kWh"</span>)</code></pre>
+</div>
+<!-- Feedback Controls -->
+<div class="flex items-center gap-4 pt-4 border-t border-outline-variant/20">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary">thumb_up</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-error">thumb_down</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant group">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="text-[12px] font-label-md">Copiar</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant group ml-auto">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span class="text-[12px] font-label-md">Regenerar</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="absolute bottom-0 left-0 w-full p-6 md:p-10 pointer-events-none">
+<div class="max-w-container-max mx-auto w-full flex flex-col items-center gap-4 pointer-events-auto">
+<!-- Multi-modal Input Bar -->
+<div class="glass-panel w-full max-w-4xl rounded-[24px] shadow-2xl p-2 relative">
+<!-- Active AI Indicator -->
+<div class="absolute -top-1 left-12 right-12 h-[2px] ai-pulse-gradient blur-[1px] opacity-0 transition-opacity" id="ai-loading"></div>
+<div class="flex items-end gap-2 px-2 py-1">
+<div class="flex gap-1 pb-1">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" title="Subir Archivo">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" title="Usar Micrófono">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 py-3 text-body-md resize-none max-h-48 custom-scrollbar" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'; document.getElementById('char-count').innerText = this.value.length + '/2000'" placeholder="Pregúntale a Gaia..." rows="1"></textarea>
+<div class="flex items-center gap-3 pb-1 pr-1">
+<span class="text-[11px] font-label-md text-outline py-1" id="char-count">0/2000</span>
+<button class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Disclaimer -->
+<p class="text-[11px] text-outline text-center">
+                        Gaia puede cometer errores. Verifica la información importante. <span class="underline cursor-pointer">Términos de Privacidad</span>.
+                    </p>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simulate typing animation/loading bar
+        const textarea = document.querySelector('textarea');
+        const loadingBar = document.getElementById('ai-loading');
+        
+        textarea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                textarea.value = '';
+                textarea.style.height = 'auto';
+                loadingBar.style.opacity = '1';
+                
+                // Reset after 3 seconds simulation
+                setTimeout(() => {
+                    loadingBar.style.opacity = '0';
+                }, 3000);
+            }
+        });
+
+        // Theme sync or specific UI triggers could go here
+    </script>
+</body></html>

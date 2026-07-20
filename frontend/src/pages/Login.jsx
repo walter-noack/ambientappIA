@@ -8,6 +8,7 @@ function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -26,7 +27,7 @@ function Login() {
   return (
     <div className="login-page">
       <div className="login-card">
-        <h1>Asistente de Cumplimiento Ambiental</h1>
+        <img className="brand-logo-lg" src="/logo-eria.png" alt="Eria" />
 
         <div className="login-tabs">
           <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')} type="button">
@@ -44,12 +45,30 @@ function Login() {
           </label>
           <label>
             Contraseña
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
+            <div className="password-field">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={8}
+              />
+              <button
+                className="password-toggle"
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
+                  {showPassword ? 'visibility_off' : 'visibility'}
+                </span>
+              </button>
+            </div>
           </label>
 
           {error && <p className="form-error">{error}</p>}
 
-          <button type="submit" disabled={loading}>
+          <button className="btn-primary" type="submit" disabled={loading}>
             {loading ? 'Cargando...' : tab === 'login' ? 'Iniciar sesión' : 'Registrarse'}
           </button>
         </form>

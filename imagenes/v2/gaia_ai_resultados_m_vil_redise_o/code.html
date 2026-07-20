@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoMind AI - Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-primary-fixed-variant": "#60327b",
+                        "primary-fixed-dim": "#e6b4ff",
+                        "on-tertiary-container": "#00b27b",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed": "#b0f0d6",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "outline": "#7e7480",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#7a4a95",
+                        "primary": "#34014f",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#306d58",
+                        "primary-fixed": "#f5d9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "outline-variant": "#cfc3d0",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#002117",
+                        "surface-dim": "#d9dadb",
+                        "inverse-surface": "#2e3132",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary": "#002416",
+                        "on-primary-fixed": "#30004a",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "inverse-primary": "#e6b4ff",
+                        "tertiary-container": "#003c27",
+                        "secondary": "#2b6954",
+                        "secondary-container": "#adedd3",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#4c444f",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "on-primary-container": "#bb88d7",
+                        "primary-container": "#4b1d66",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(207, 195, 208, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- Top AppBar (Mobile context) -->
+<header class="sticky top-0 z-50 bg-surface flex justify-between items-center w-full px-margin-mobile h-16 shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<h1 class="font-headline-md text-headline-lg-mobile font-bold text-primary">EcoMind AI</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-base rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a corporate sustainability officer in a bright, modern office with soft natural lighting. The aesthetic is clean and high-end, featuring a neutral color palette with subtle purple accents in the background decor. High-resolution digital photography focusing on professional reliability and intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxl7-cuD0Kbnq61ZVHb8ARwWRj83grPG_FhWnF3NDl1SQP_YHHOuGEX3ru-m59oNSNkx6altgvx3gZbgd8McSAJHihGc8lGfWTgN5odDDFR6sMp_wYy2bPAbgkHSyVguQeNYvNjLDTKfclYIfckrxuL0v5j6CEsBGvP_DJ9Wg8-EaaTyXY67f5B_mSwMYWXK3iHMR-9EnPirVkAnXNNxUTckpvNDLJUTHN5ocVsIH4UNPN2KYy7r-zRw"/>
+</div>
+</div>
+</header>
+<main class="min-h-screen pb-32">
+<!-- Floating Visual Ornament (WebGL-like Aesthetic) -->
+<div class="fixed top-0 left-0 w-full h-96 pointer-events-none opacity-20 z-0">
+
+</div>
+<div class="relative z-10 px-margin-mobile pt-md">
+<!-- Breadcrumbs / Context -->
+<div class="flex items-center gap-xs mb-base text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Analysis</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-primary">Biotech Impact</span>
+</div>
+<!-- AI Response Section -->
+<div class="space-y-md">
+<!-- Response Header -->
+<div class="flex items-start gap-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-on-secondary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-lg-mobile text-primary mb-xs">Comparison Analysis</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Based on the 2024 environmental stewardship protocols, here is the cross-sectional analysis of Sustainable Irrigation Systems vs. Traditional Models.</p>
+</div>
+</div>
+<!-- Comparison Table Card -->
+<div class="glass-card rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-low p-sm border-b border-outline-variant">
+<h3 class="font-label-md text-label-md text-secondary font-bold">System Performance Matrix</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container">
+<th class="p-sm font-label-sm text-label-sm text-on-surface-variant uppercase">Metric</th>
+<th class="p-sm font-label-sm text-label-sm text-on-surface-variant uppercase">EcoMind AI</th>
+<th class="p-sm font-label-sm text-label-sm text-on-surface-variant uppercase">Standard</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="p-sm font-body-md text-body-md font-medium">Water Usage</td>
+<td class="p-sm font-body-md text-body-md text-secondary font-bold">4.2L / m²</td>
+<td class="p-sm font-body-md text-body-md text-on-surface-variant">12.8L / m²</td>
+</tr>
+<tr>
+<td class="p-sm font-body-md text-body-md font-medium">Energy Cost</td>
+<td class="p-sm font-body-md text-body-md text-secondary font-bold">$0.12 / hr</td>
+<td class="p-sm font-body-md text-body-md text-on-surface-variant">$0.45 / hr</td>
+</tr>
+<tr>
+<td class="p-sm font-body-md text-body-md font-medium">Bio-Feedback</td>
+<td class="p-sm font-body-md text-body-md text-secondary font-bold">Real-time</td>
+<td class="p-sm font-body-md text-body-md text-on-surface-variant">Manual</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bento Style Insights -->
+<div class="grid grid-cols-2 gap-sm">
+<div class="col-span-2 glass-card p-sm rounded-xl border-l-4 border-secondary">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-secondary text-base">verified</span>
+<span class="font-label-md text-label-md font-bold text-secondary">Optimization Strategy</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Deploying sensor cluster X-89 can reduce runoff by up to 22% within the first 14 days of operation.</p>
+</div>
+<div class="glass-card p-sm rounded-xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<div>
+<div class="font-headline-md text-headline-md text-primary">88%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Eco Efficiency</div>
+</div>
+</div>
+<div class="glass-card p-sm rounded-xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<div class="font-headline-md text-headline-md text-secondary">3.4x</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ROI Velocity</div>
+</div>
+</div>
+</div>
+<!-- Feedback & Actions -->
+<div class="flex items-center justify-between py-base border-t border-outline-variant mt-md">
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs p-xs rounded-lg hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">thumb_up</span>
+</button>
+<button class="flex items-center gap-xs p-xs rounded-lg hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">thumb_down</span>
+</button>
+<button class="flex items-center gap-xs p-xs rounded-lg hover:bg-surface-container-high transition-colors active:scale-90">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">content_copy</span>
+</button>
+</div>
+<button class="flex items-center gap-xs px-sm py-xs bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 duration-200 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                        Regenerate
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Destination Rule) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-surface flex justify-around items-center h-16 px-gutter shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant md:hidden">
+<button class="flex flex-col items-center justify-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-sm text-[10px]">History</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs text-primary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-sm text-[10px]">Metrics</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-primary text-[28px]">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center justify-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">eco</span>
+<span class="font-label-sm text-[10px]">Library</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-sm text-[10px]">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interaction for feedback icons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon && (icon.textContent === 'thumb_up' || icon.textContent === 'thumb_down')) {
+                    icon.style.fontVariationSettings = "'FILL' 1";
+                    icon.classList.add('text-secondary');
+                    setTimeout(() => {
+                        // Keep the state for visual feedback
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body></html>

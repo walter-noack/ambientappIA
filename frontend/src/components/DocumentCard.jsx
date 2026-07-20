@@ -1,12 +1,15 @@
 function DocumentCard({ title, pdfUrl, wordUrl }) {
   return (
-    <div className="document-card">
-      <h4>{title}</h4>
+    <div className="document-card glass-panel">
+      <h4>
+        <span className="material-symbols-outlined" style={{ fontSize: 18, verticalAlign: 'text-bottom', marginRight: 6 }}>description</span>
+        {title}
+      </h4>
       <div className="document-card-actions">
-        <a className="document-button" href={pdfUrl} target="_blank" rel="noreferrer">
+        <a href={pdfUrl} target="_blank" rel="noreferrer">
           Descargar PDF
         </a>
-        <a className="document-button" href={wordUrl} target="_blank" rel="noreferrer">
+        <a href={wordUrl} target="_blank" rel="noreferrer">
           Descargar Word
         </a>
       </div>

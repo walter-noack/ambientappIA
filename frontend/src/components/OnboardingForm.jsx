@@ -82,7 +82,7 @@ function OnboardingForm({ onComplete }) {
 
       {error && <p className="form-error">{error}</p>}
 
-      <button type="submit" disabled={loading}>
+      <button className="btn-primary" type="submit" disabled={loading}>
         {loading ? 'Guardando...' : 'Continuar'}
       </button>
     </form>

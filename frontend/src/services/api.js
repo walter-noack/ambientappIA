@@ -86,4 +86,39 @@ async function generateDocument(type, sessionId) {
   return parseJsonOrThrow(response)
 }
 
-export { register, login, getOrg, updateOrg, sendMessage, generateDocument, getToken, setToken }
+async function listSessions() {
+  const response = await fetch('/api/chat/sessions', { headers: authHeaders() })
+  return parseJsonOrThrow(response)
+}
+
+async function getSession(sessionId) {
+  const response = await fetch(`/api/chat/sessions/${sessionId}`, { headers: authHeaders() })
+  return parseJsonOrThrow(response)
+}
+
+async function deleteSession(sessionId) {
+  const response = await fetch(`/api/chat/sessions/${sessionId}`, {
+    method: 'DELETE',
+    headers: authHeaders()
+  })
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}))
+    const error = new Error(data.error || 'Error de red')
+    error.status = response.status
+    throw error
+  }
+}
+
+export {
+  register,
+  login,
+  getOrg,
+  updateOrg,
+  sendMessage,
+  generateDocument,
+  listSessions,
+  getSession,
+  deleteSession,
+  getToken,
+  setToken
+}

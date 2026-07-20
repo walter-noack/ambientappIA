@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1e1b18",
+                    "outline": "#6f7973",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fff8f4",
+                    "surface-variant": "#e9e1db",
+                    "primary-container": "#065f46",
+                    "primary-fixed": "#a6f2d1",
+                    "inverse-on-surface": "#f7efe9",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#33302c",
+                    "secondary-fixed-dim": "#73db9a",
+                    "background": "#fff8f4",
+                    "on-error-container": "#93000a",
+                    "surface": "#fff8f4",
+                    "on-primary-fixed": "#002116",
+                    "on-primary-container": "#8bd6b7",
+                    "tertiary-fixed-dim": "#c6c7c6",
+                    "surface-container": "#f4ece7",
+                    "primary-fixed-dim": "#8bd6b6",
+                    "on-tertiary-container": "#c6c7c6",
+                    "tertiary": "#3a3c3c",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "surface-container-low": "#faf2ec",
+                    "tertiary-container": "#515353",
+                    "surface-tint": "#1b6b51",
+                    "secondary": "#006d3e",
+                    "on-surface": "#1e1b18",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#00522d",
+                    "surface-dim": "#e0d9d3",
+                    "primary": "#004532",
+                    "on-primary-fixed-variant": "#00513b",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#007241",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#bec9c2",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-surface-variant": "#3f4944",
+                    "surface-container-highest": "#e9e1db",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#eee7e1",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "inverse-primary": "#8bd6b6",
+                    "secondary-container": "#8cf5b2",
+                    "on-secondary-fixed": "#00210f",
+                    "secondary-fixed": "#8ff8b4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "code-sm": ["Geist"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f4;
+            color: #1e1b18;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(190, 201, 194, 0.3);
+        }
+        .ai-pulse {
+            background: linear-gradient(90deg, #10b981, #a6f2d1, #10b981);
+            background-size: 200% auto;
+            animation: pulse-gradient 3s linear infinite;
+        }
+        @keyframes pulse-gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top AppBar (Mobile Anchor) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Gaia AI</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 overflow-hidden ml-1">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a user in a bright, modern setting with soft environmental lighting. The style is minimalist and clean, matching the Gaia AI brand aesthetic with subtle warm beige tones and high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7JuvAilO9VwalP4m-g2Tqn7fbT6kh75v_D-c8VjDKV8xzqFpYwahAiWJH-FU0t34VC66a95YRCmCvJypa-veSq1WUe3UGTefuP0xe1vyODn-KM1FHKY7uWFpahPFiVd7pt12z8WMtdT1cyml0eRWHMH-y_napsRJdSAS3x7axd0siOM_I5bRto9p6O3Rc7iw1f0jHkWjvqs2kZy3fphOGKr9EWsJmm45L-7wybJUmUIJkwpg0fNtfw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-20 pb-40 px-4 max-w-lg mx-auto space-y-8">
+<!-- User Prompt Bubble -->
+<section class="flex flex-col items-end">
+<div class="max-w-[85%] bg-primary-container text-on-primary-container p-4 rounded-2xl rounded-tr-none shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">Dame un resumen de las Energías Renovables en 2024...</p>
+</div>
+<span class="mt-2 text-xs text-on-surface-variant px-1">Enviado a las 10:24 AM</span>
+</section>
+<!-- AI Response Section -->
+<section class="flex flex-col items-start space-y-4">
+<!-- AI Icon Anchor -->
+<div class="flex items-center gap-2 mb-1">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="eco">eco</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">Gaia Intelligence</span>
+</div>
+<!-- Content Card -->
+<div class="glass-card w-full p-5 rounded-3xl shadow-sm space-y-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-3">Estado de las Energías Renovables (2024)</h2>
+<p class="text-on-surface-variant leading-relaxed mb-4">
+                        Para 2024, la transición energética global ha alcanzado un punto de inflexión crítico. El crecimiento masivo de la capacidad solar fotovoltaica y la expansión de la eólica marina están liderando el camino hacia la descarbonización. Se estima que las renovables cubrirán más del 35% de la demanda eléctrica mundial este año, impulsadas por políticas climáticas robustas y la caída continua en los costos de almacenamiento por baterías.
+                    </p>
+</div>
+<!-- Comparison Table -->
+<div class="overflow-hidden border border-outline-variant/30 rounded-2xl bg-white/50">
+<table class="w-full text-left border-collapse">
+<thead class="bg-primary/5">
+<tr>
+<th class="p-3 font-label-md text-label-md text-primary border-b border-outline-variant/20">Fuente</th>
+<th class="p-3 font-label-md text-label-md text-primary border-b border-outline-variant/20">Crecimiento Est.</th>
+<th class="p-3 font-label-md text-label-md text-primary border-b border-outline-variant/20">Región Líder</th>
+</tr>
+</thead>
+<tbody class="text-on-surface-variant">
+<tr>
+<td class="p-3 font-label-md text-label-md border-b border-outline-variant/10">Solar PV</td>
+<td class="p-3 font-label-md text-label-md border-b border-outline-variant/10">+28%</td>
+<td class="p-3 font-label-md text-label-md border-b border-outline-variant/10">China / UE</td>
+</tr>
+<tr class="bg-surface-container-low/30">
+<td class="p-3 font-label-md text-label-md">Eólica</td>
+<td class="p-3 font-label-md text-label-md">+15%</td>
+<td class="p-3 font-label-md text-label-md">EE.UU. / Mar del Norte</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- AI Generation Indicator (Small Detail) -->
+<div class="flex items-center gap-2 py-2">
+<div class="w-1.5 h-1.5 rounded-full ai-pulse"></div>
+<span class="text-[11px] uppercase tracking-widest text-primary/60 font-bold">Análisis Verificado por Gaia v4.2</span>
+</div>
+<!-- Action Toolbar -->
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-xl hover:bg-surface-container-high/60 text-on-surface-variant transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="thumb_up">thumb_up</span>
+</button>
+<button class="p-2 rounded-xl hover:bg-surface-container-high/60 text-on-surface-variant transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="thumb_down">thumb_down</span>
+</button>
+<button class="p-2 rounded-xl hover:bg-surface-container-high/60 text-on-surface-variant transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary font-label-md text-label-md hover:bg-primary/5 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+                        Regenerar
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Persistent Input Shell -->
+<div class="fixed bottom-0 left-0 w-full z-50 p-4 bg-gradient-to-t from-background via-background/95 to-transparent">
+<div class="max-w-lg mx-auto">
+<!-- Text Input Container -->
+<div class="glass-card flex items-end gap-2 p-2 rounded-[28px] shadow-lg border border-outline-variant/40">
+<button class="p-3 rounded-full hover:bg-surface-container-high/50 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<div class="flex-1 py-3 px-1">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-outline resize-none max-h-32 scroll-hide" oninput="this.style.height = '';this.style.height = this.scrollHeight + 'px'" placeholder="Pregunta más sobre renovables..." rows="1"></textarea>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-3 rounded-full hover:bg-surface-container-high/50 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:shadow-md active:scale-90 transition-all">
+<span class="material-symbols-outlined fill" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- Disclaimer -->
+<p class="text-center text-[10px] text-outline mt-3 leading-relaxed">
+                Gaia puede cometer errores. Verifica la información importante.
+            </p>
+</div>
+</div>
+<!-- Floating Atmosphere Elements (Subtle) -->
+<div class="fixed top-1/4 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-[80px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-1/4 -right-10 w-60 h-60 bg-secondary-container/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<script>
+        // Micro-interaction for text area resizing and button states
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                // Simulation of send
+                this.value = '';
+                this.style.height = 'auto';
+            }
+        });
+
+        // Simple scroll observer to adjust Top Bar opacity/blur
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body></html>

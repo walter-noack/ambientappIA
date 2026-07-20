@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoMind AI | Gaia Thinking State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "on-primary-fixed-variant": "#60327b",
+                    "primary-fixed-dim": "#e6b4ff",
+                    "on-tertiary-container": "#00b27b",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed-variant": "#0b513d",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-fixed": "#b0f0d6",
+                    "surface-variant": "#e1e3e4",
+                    "background": "#f8f9fa",
+                    "outline": "#7e7480",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#7a4a95",
+                    "primary": "#34014f",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#306d58",
+                    "primary-fixed": "#f5d9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "outline-variant": "#cfc3d0",
+                    "on-surface": "#191c1d",
+                    "surface-container": "#edeeef",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed": "#002117",
+                    "surface-dim": "#d9dadb",
+                    "inverse-surface": "#2e3132",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "tertiary": "#002416",
+                    "on-primary-fixed": "#30004a",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "inverse-primary": "#e6b4ff",
+                    "tertiary-container": "#003c27",
+                    "secondary": "#2b6954",
+                    "secondary-container": "#adedd3",
+                    "on-tertiary-fixed": "#002113",
+                    "surface-bright": "#f8f9fa",
+                    "on-surface-variant": "#4c444f",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#95d3ba",
+                    "on-primary-container": "#bb88d7",
+                    "primary-container": "#4b1d66",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .shimmer-bg {
+            position: relative;
+            overflow: hidden;
+            background-color: #e1e3e4; /* surface-variant */
+        }
+        .shimmer-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        .organic-pulse {
+            animation: organic-pulse 3s ease-in-out infinite;
+        }
+        @keyframes organic-pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.05); }
+        }
+        .gaia-gradient {
+            background: linear-gradient(135deg, #34014f 0%, #2b6954 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(207, 195, 208, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-50">
+<div class="flex items-center gap-base">
+<button class="p-base active:scale-95 duration-200 hover:bg-surface-container-low transition-colors rounded-full" id="menu-toggle">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<div class="flex items-center gap-xs">
+<img alt="EcoMind AI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjWCRcJ8SCRACVTTTx33eQ3IBH21oM1K9cciaCbMwAN_Zglj0F8o05lX9jki5JVMULmjphOwz6nGsT2p4Lv1y2E9t2L318y5AWt9hIyCfiP7-e-NJx4MbWtnoBkBvjJYCmPwHlG9bsSJjZIfnhZAaw_7RzisHDPPPvWba2oUQp228d19w9uu8gfZ0W9zNVoNUG_u5HBAw-Re1sK1Jt2OB0QnpcgUspdbLgJL70TvvNSej_d5uCynD4uY84rvUvSPcRpjI"/>
+<span class="font-headline-md text-headline-md-mobile font-bold text-primary">EcoMind AI</span>
+</div>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-on-surface-variant p-base hover:bg-surface-container-low transition-colors rounded-full">notifications</span>
+<div class="w-8 h-8 rounded-full shimmer-bg border border-outline-variant"></div>
+</div>
+</header>
+<!-- Side Drawer Menu (Hamburger) -->
+<div class="fixed inset-0 z-[60] transform -translate-x-full transition-transform duration-300 ease-in-out pointer-events-none" id="side-drawer">
+<div class="absolute inset-0 bg-on-background/20 backdrop-blur-sm pointer-events-auto" id="drawer-overlay"></div>
+<aside class="relative bg-surface-container-low h-full w-72 flex flex-col py-md px-sm gap-base border-r border-outline-variant pointer-events-auto">
+<div class="flex flex-col mb-md">
+<div class="flex items-center gap-sm px-sm py-base">
+<div class="w-10 h-10 rounded-lg gaia-gradient flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md-mobile font-extrabold text-primary">EcoMind AI</p>
+<p class="text-label-sm font-label-sm text-secondary">Precision Stewardship</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-sm px-sm py-base bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Chat History</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-container-highest rounded-lg font-label-md text-label-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Impact Metrics</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-container-highest rounded-lg font-label-md text-label-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">eco</span>
+<span>Resource Library</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-container-highest rounded-lg font-label-md text-label-md transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Model Settings</span>
+</a>
+</nav>
+<div class="border-t border-outline-variant pt-md">
+<a class="flex items-center gap-sm px-sm py-base text-on-surface-variant hover:bg-surface-container-highest rounded-lg font-label-md text-label-md transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+</div>
+</aside>
+</div>
+<!-- Main Canvas: Thinking State -->
+<main class="flex-1 relative overflow-hidden p-margin-mobile flex flex-col items-center justify-center gap-lg">
+<!-- Organic Atmosphere -->
+<div class="absolute inset-0 -z-10 pointer-events-none opacity-20">
+<div class="absolute top-1/4 -left-1/4 w-full h-full bg-primary rounded-full mix-blend-multiply filter blur-[120px] organic-pulse"></div>
+<div class="absolute bottom-1/4 -right-1/4 w-full h-full bg-secondary rounded-full mix-blend-multiply filter blur-[120px] organic-pulse" style="animation-delay: -1.5s;"></div>
+</div>
+<!-- Gaia Thinking Core -->
+<div class="relative flex flex-col items-center gap-md text-center max-w-sm">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<!-- Circular Pulse Rings -->
+<div class="absolute inset-0 rounded-full border-4 border-primary/20 animate-ping opacity-20"></div>
+<div class="absolute inset-4 rounded-full border-4 border-secondary/30 animate-ping opacity-30" style="animation-delay: 0.5s;"></div>
+<!-- Central Icon -->
+<div class="relative w-24 h-24 rounded-full gaia-gradient flex items-center justify-center shadow-lg border-2 border-surface/50">
+<span class="material-symbols-outlined text-surface text-5xl animate-pulse" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+</div>
+<div class="space-y-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Gaia is analyzing...</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Synthesizing environmental data layers for your precision report.</p>
+</div>
+</div>
+<!-- Skeleton Content: Shimmer Effects -->
+<div class="w-full space-y-md">
+<!-- Bento-style Preview Cards (Skeleton) -->
+<div class="grid grid-cols-2 gap-base">
+<div class="glass-panel p-sm rounded-xl space-y-sm">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded shimmer-bg"></div>
+<div class="w-16 h-3 rounded shimmer-bg"></div>
+</div>
+<div class="h-4 w-full rounded shimmer-bg"></div>
+<div class="h-4 w-3/4 rounded shimmer-bg"></div>
+</div>
+<div class="glass-panel p-sm rounded-xl space-y-sm">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded shimmer-bg"></div>
+<div class="w-16 h-3 rounded shimmer-bg"></div>
+</div>
+<div class="h-4 w-full rounded shimmer-bg"></div>
+<div class="h-4 w-1/2 rounded shimmer-bg"></div>
+</div>
+</div>
+<!-- Long Content Skeleton -->
+<div class="glass-panel p-md rounded-xl space-y-md shadow-sm">
+<div class="flex justify-between items-start">
+<div class="space-y-xs w-2/3">
+<div class="h-6 w-full rounded-lg shimmer-bg"></div>
+<div class="h-4 w-1/2 rounded shimmer-bg"></div>
+</div>
+<div class="w-12 h-12 rounded-full shimmer-bg"></div>
+</div>
+<div class="space-y-sm">
+<div class="h-3 w-full rounded shimmer-bg"></div>
+<div class="h-3 w-full rounded shimmer-bg"></div>
+<div class="h-3 w-5/6 rounded shimmer-bg"></div>
+<div class="h-3 w-4/6 rounded shimmer-bg"></div>
+</div>
+<div class="pt-sm flex gap-base">
+<div class="h-8 w-24 rounded-full shimmer-bg"></div>
+<div class="h-8 w-24 rounded-full shimmer-bg"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Transactional Suppression Check: Active) -->
+<footer class="bg-surface border-t border-outline-variant p-base flex justify-center sticky bottom-0">
+<button class="bg-primary text-on-primary w-full max-w-xs py-base px-md rounded-full font-label-md text-label-md flex items-center justify-center gap-base active:scale-95 duration-150 shadow-md">
+<span class="material-symbols-outlined">stop_circle</span>
+            Cancel Analysis
+        </button>
+</footer>
+<script>
+        // Hamburger Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const sideDrawer = document.getElementById('side-drawer');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+
+        function toggleMenu() {
+            const isOpen = sideDrawer.classList.contains('translate-x-0');
+            if (isOpen) {
+                sideDrawer.classList.remove('translate-x-0');
+                sideDrawer.classList.add('-translate-x-full');
+            } else {
+                sideDrawer.classList.remove('-translate-x-full');
+                sideDrawer.classList.add('translate-x-0');
+            }
+        }
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+
+        drawerOverlay.addEventListener('click', toggleMenu);
+
+        // Simple typing simulation for status subtext (optional micro-interaction)
+        const statuses = [
+            "Synthesizing environmental data layers...",
+            "Mapping soil moisture gradients...",
+            "Correlating carbon sequestration metrics...",
+            "Optimizing resource allocation vectors..."
+        ];
+        let statusIdx = 0;
+        const statusEl = document.querySelector('p.text-body-md');
+        
+        setInterval(() => {
+            statusIdx = (statusIdx + 1) % statuses.length;
+            statusEl.style.opacity = 0;
+            setTimeout(() => {
+                statusEl.textContent = statuses[statusIdx];
+                statusEl.style.opacity = 1;
+            }, 300);
+        }, 4000);
+    </script>
+</body></html>
