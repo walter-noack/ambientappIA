@@ -24,4 +24,22 @@ async function streamChat({ system, messages, onChunk, onComplete }) {
   return fullText
 }
 
-module.exports = { streamChat }
+// Llamada síncrona, sin streaming — usada para generaciones puntuales cortas
+// (ej. consejos proactivos) donde no hay un cliente esperando SSE.
+async function generateInsight({ system, messages }) {
+  const response = await anthropic.messages.create({
+    model: 'claude-sonnet-4-6',
+    max_tokens: 300,
+    temperature: 0.3,
+    system,
+    messages
+  })
+
+  return response.content
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text)
+    .join('')
+    .trim()
+}
+
+module.exports = { streamChat, generateInsight }

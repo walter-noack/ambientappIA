@@ -1,9 +1,6 @@
-const PLAN_LABELS = {
-  free: 'Gratis',
-  basic: 'Básico',
-  pro: 'Pro',
-  whitelabel: 'White Label'
-}
+import { Link } from 'react-router-dom'
+
+const PLAN_LABELS = { free: 'Gratis', basic: 'Básico', pro: 'Pro', whitelabel: 'White Label' }
 
 const PLAN_FEATURES = {
   free: [
@@ -83,6 +80,13 @@ function AccountPanel({ org, onClose }) {
             <span className="material-symbols-outlined" style={{ fontSize: 18 }}>upgrade</span>
             Mejorar plan
           </a>
+        )}
+
+        {org.isAdmin && (
+          <Link className="btn-secondary account-upgrade-button" to="/admin" onClick={onClose}>
+            <span className="material-symbols-outlined" style={{ fontSize: 18 }}>admin_panel_settings</span>
+            Panel admin
+          </Link>
         )}
       </div>
     </div>

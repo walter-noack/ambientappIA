@@ -1,37 +1,37 @@
-import { createContext, useCallback, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import * as api from '../services/api'
+import { AMBIENTAPP_LOGIN_URL } from '../services/api'
 
 const AuthContext = createContext(null)
 
 function AuthProvider({ children }) {
-  const [token, setTokenState] = useState(null)
   const [org, setOrg] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [needsOnboarding, setNeedsOnboarding] = useState(false)
 
   const refreshOrg = useCallback(async () => {
-    const data = await api.getOrg()
-    setOrg(data)
-    return data
+    try {
+      const data = await api.getOrg()
+      setOrg(data)
+      setNeedsOnboarding(false)
+      return data
+    } catch (err) {
+      if (err.payload?.error === 'onboarding_required') setNeedsOnboarding(true)
+      setOrg(null)
+      throw err
+    }
   }, [])
 
-  const login = useCallback(async (email, password) => {
-    const data = await api.login(email, password)
-    setTokenState(data.token)
-    await refreshOrg()
-  }, [refreshOrg])
-
-  const register = useCallback(async (email, password) => {
-    const data = await api.register(email, password)
-    setTokenState(data.token)
-    await refreshOrg()
+  useEffect(() => {
+    refreshOrg().finally(() => setLoading(false))
   }, [refreshOrg])
 
   const logout = useCallback(() => {
-    api.setToken(null)
-    setTokenState(null)
     setOrg(null)
+    window.location.href = AMBIENTAPP_LOGIN_URL
   }, [])
 
-  const value = { token, org, login, register, logout, refreshOrg, setOrg }
+  const value = { org, loading, needsOnboarding, logout, refreshOrg, setOrg }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

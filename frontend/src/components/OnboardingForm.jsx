@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { updateOrg } from '../services/api'
+import { updateOrg, onboarding } from '../services/api'
 
 const RUBROS = [
   'Alimentos y bebidas',
@@ -29,7 +29,7 @@ const REGIONES = [
 const TAMANOS = ['1-10', '11-50', '51-100', '100+']
 
 function OnboardingForm({ onComplete }) {
-  const { refreshOrg } = useAuth()
+  const { needsOnboarding, refreshOrg } = useAuth()
   const [industry, setIndustry] = useState('')
   const [region, setRegion] = useState('')
   const [size, setSize] = useState('')
@@ -41,7 +41,15 @@ function OnboardingForm({ onComplete }) {
     setError(null)
     setLoading(true)
     try {
-      await updateOrg({ industry, region, size })
+      // needsOnboarding: primera vez que esta cuenta de AmbientApp entra a
+      // Eria — todavía no existe la Organization local, hay que crearla.
+      // Si ya existe pero le falta el perfil (industry/region/size), se
+      // completa con PUT en vez de crear una nueva.
+      if (needsOnboarding) {
+        await onboarding({ industry, region, size })
+      } else {
+        await updateOrg({ industry, region, size })
+      }
       await refreshOrg()
       onComplete?.()
     } catch (err) {

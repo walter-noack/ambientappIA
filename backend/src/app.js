@@ -2,28 +2,35 @@ require('dotenv').config()
 
 const express = require('express')
 const cors = require('cors')
+const cookieParser = require('cookie-parser')
 const helmet = require('helmet')
 const morgan = require('morgan')
 
 const { validateEnv } = require('./config/env')
 const { connectDB } = require('./config/db')
+const { allowedOrigins } = require('./config/cors')
 const { publicLimiter } = require('./middleware/rateLimit')
 
 const authRoutes = require('./routes/auth')
 const orgRoutes = require('./routes/org')
 const chatRoutes = require('./routes/chat')
 const documentsRoutes = require('./routes/documents')
+const adminRoutes = require('./routes/admin')
+const internalRoutes = require('./routes/internal')
 
 validateEnv()
 
 const app = express()
 
-const allowedOrigins = process.env.NODE_ENV === 'production'
-  ? ['https://ambientapp.cl']
-  : ['https://ambientapp.cl', 'http://localhost:3000', 'http://localhost:5173']
+// Detrás de API Gateway/Lambda siempre hay un proxy delante — sin esto,
+// express-rate-limit no puede confiar en X-Forwarded-For y lanza error.
+app.set('trust proxy', 1)
 
 app.use(helmet())
-app.use(cors({ origin: allowedOrigins }))
+// credentials:true es obligatorio para que el navegador adjunte la cookie
+// ambient_token compartida con AmbientApp (origin no puede ser '*').
+app.use(cors({ origin: allowedOrigins, credentials: true }))
+app.use(cookieParser())
 app.use(morgan('dev'))
 app.use(express.json())
 
@@ -33,6 +40,8 @@ app.use('/api/auth', publicLimiter, authRoutes)
 app.use('/api/org', orgRoutes)
 app.use('/api/chat', chatRoutes)
 app.use('/api/documents', documentsRoutes)
+app.use('/api/admin', adminRoutes)
+app.use('/api/internal', internalRoutes)
 
 app.use((err, req, res, next) => {
   console.error(err)

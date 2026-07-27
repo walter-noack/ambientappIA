@@ -6,3 +6,10 @@ corpus/raw/
 corpus/processed/
 .DS_Store
 logo/
+backend/.serverless/
+eria-dist.zip
+imagenes/*.zip
+imagenes/stitch_eria_environmental_ai_platform/
+imagenes/stitch_eria_environmental_ai_platform 2/
+imagenes/stitch_eria_environmental_ai_platform (1)/
+legislación/

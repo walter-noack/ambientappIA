@@ -1,28 +1,21 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { listSessions, deleteSession } from '../services/api'
-import Login from './Login'
 import OnboardingForm from '../components/OnboardingForm'
 import ChatWindow from '../components/ChatWindow'
 import FreeCounter from '../components/FreeCounter'
 import AccountPanel from '../components/AccountPanel'
 
 function Asistente() {
-  const { token, org, refreshOrg, logout } = useAuth()
-  const [loadingOrg, setLoadingOrg] = useState(false)
+  const { org, loading: loadingOrg, needsOnboarding, refreshOrg, logout } = useAuth()
+  const navigate = useNavigate()
   const [chatKey, setChatKey] = useState(0)
   const [sessions, setSessions] = useState([])
   const [activeSessionId, setActiveSessionId] = useState(null)
   const [showAccountPanel, setShowAccountPanel] = useState(false)
 
-  useEffect(() => {
-    if (token && !org) {
-      setLoadingOrg(true)
-      refreshOrg().finally(() => setLoadingOrg(false))
-    }
-  }, [token, org, refreshOrg])
-
-  const onboardingIncomplete = !org?.industry
+  const onboardingIncomplete = needsOnboarding || !org?.industry
 
   const refreshSessions = useCallback(() => {
     listSessions().then(setSessions).catch(() => {})
@@ -32,8 +25,7 @@ function Asistente() {
     if (org && !onboardingIncomplete) refreshSessions()
   }, [org, onboardingIncomplete, refreshSessions])
 
-  if (!token) return <Login />
-  if (loadingOrg || !org) return <div className="asistente-loading">Cargando...</div>
+  if (loadingOrg || (!org && !needsOnboarding)) return <div className="asistente-loading">Cargando...</div>
 
   const handleNewChat = () => {
     setActiveSessionId(null)
@@ -49,6 +41,11 @@ function Asistente() {
   const handleSessionCreated = (id) => {
     setActiveSessionId(id)
     refreshSessions()
+  }
+
+  const handleLogout = () => {
+    logout()
+    navigate('/')
   }
 
   const handleDeleteSession = async (e, id) => {
@@ -69,7 +66,19 @@ function Asistente() {
           <h1>Eria</h1>
         </div>
         <div className="app-header-right">
-          <FreeCounter used={org.freeQuestionsUsed} limit={Number(import.meta.env.VITE_FREE_QUESTIONS_LIMIT) || 5} plan={org.plan} />
+          <FreeCounter used={org?.freeQuestionsUsed} limit={Number(import.meta.env.VITE_FREE_QUESTIONS_LIMIT) || 5} plan={org?.plan} />
+          {org?.isAdmin && (
+            <button
+              className="header-icon-button header-admin-button"
+              onClick={() => navigate('/admin')}
+              type="button"
+              aria-label="Panel admin"
+              title="Panel admin"
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: 20 }}>admin_panel_settings</span>
+              Admin
+            </button>
+          )}
         </div>
       </header>
 
@@ -114,7 +123,7 @@ function Asistente() {
                   <span className="material-symbols-outlined" style={{ fontSize: 20 }}>settings</span>
                 </button>
               </div>
-              <button className="btn-ghost" onClick={logout} type="button">
+              <button className="btn-ghost" onClick={handleLogout} type="button">
                 <span className="material-symbols-outlined" style={{ fontSize: 18 }}>logout</span>
                 Cerrar sesión
               </button>

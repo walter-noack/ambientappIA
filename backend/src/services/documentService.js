@@ -1,11 +1,22 @@
-const fs = require('fs')
-const path = require('path')
-const jwt = require('jsonwebtoken')
+const { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3')
+const { getSignedUrl } = require('@aws-sdk/s3-request-presigner')
+const { GetObjectCommand } = require('@aws-sdk/client-s3')
 const DocumentModel = require('../models/Document')
 const { generateDocumentContent, renderPDF, renderWord } = require('./docgen')
 
-const GENERATED_DIR = path.join(__dirname, '..', '..', 'generated')
 const EXPIRATION_HOURS = 48
+
+// Credenciales propias (no las reservadas AWS_*, que Lambda no permite declarar
+// como variables de entorno propias) — necesarias para que las URLs firmadas
+// duren las 48h completas. Con el rol de ejecución de Lambda la firma quedaría
+// limitada a la duración de las credenciales temporales (unas pocas horas).
+const s3 = new S3Client({
+  region: process.env.S3_REGION,
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY
+  }
+})
 
 function summarizeSession(session) {
   if (!session || !session.messages.length) return ''
@@ -25,9 +36,16 @@ function extractTitle(contentMarkdown, fallback) {
   )
 }
 
-function signFileToken(documentId, fileType) {
-  return jwt.sign({ documentId, fileType }, process.env.JWT_SECRET, {
-    expiresIn: `${EXPIRATION_HOURS}h`
+async function uploadAndSign(key, buffer, contentType) {
+  await s3.send(new PutObjectCommand({
+    Bucket: process.env.S3_BUCKET,
+    Key: key,
+    Body: buffer,
+    ContentType: contentType
+  }))
+
+  return getSignedUrl(s3, new GetObjectCommand({ Bucket: process.env.S3_BUCKET, Key: key }), {
+    expiresIn: EXPIRATION_HOURS * 60 * 60
   })
 }
 
@@ -49,18 +67,16 @@ async function createDocument({ org, session, type }) {
     expiresAt
   })
 
-  fs.mkdirSync(GENERATED_DIR, { recursive: true })
-  fs.writeFileSync(path.join(GENERATED_DIR, `${doc._id}.pdf`), pdfBuffer)
-  fs.writeFileSync(path.join(GENERATED_DIR, `${doc._id}.docx`), wordBuffer)
+  const [pdfUrl, wordUrl] = await Promise.all([
+    uploadAndSign(`${doc._id}.pdf`, pdfBuffer, 'application/pdf'),
+    uploadAndSign(`${doc._id}.docx`, wordBuffer, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+  ])
 
-  const pdfToken = signFileToken(doc._id.toString(), 'pdf')
-  const wordToken = signFileToken(doc._id.toString(), 'docx')
-
-  doc.pdfUrl = `/api/documents/${doc._id}/file?type=pdf&token=${pdfToken}`
-  doc.wordUrl = `/api/documents/${doc._id}/file?type=docx&token=${wordToken}`
+  doc.pdfUrl = pdfUrl
+  doc.wordUrl = wordUrl
   await doc.save()
 
   return doc
 }
 
-module.exports = { createDocument, GENERATED_DIR }
+module.exports = { createDocument }

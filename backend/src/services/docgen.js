@@ -1,6 +1,22 @@
-const puppeteer = require('puppeteer')
 const { Document, Packer, Paragraph, HeadingLevel, TextRun } = require('docx')
 const Anthropic = require('@anthropic-ai/sdk')
+
+// En Lambda usamos el Chromium liviano de @sparticuz/chromium (la app corre
+// en un contenedor, sin el navegador completo que trae `puppeteer`). En
+// local seguimos con `puppeteer` normal, que ya trae su propio Chromium.
+async function launchBrowser() {
+  if (process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    const chromium = require('@sparticuz/chromium')
+    const puppeteer = require('puppeteer-core')
+    return puppeteer.launch({
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
+      headless: chromium.headless
+    })
+  }
+  const puppeteer = require('puppeteer')
+  return puppeteer.launch({ headless: true, args: ['--no-sandbox'] })
+}
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
@@ -84,7 +100,7 @@ body { font-family: Arial, sans-serif; padding: 40px; line-height: 1.5; }
 h1 { font-size: 20px; } h2 { font-size: 16px; } h3 { font-size: 14px; }
 </style></head><body>${markdownToHtml(markdownContent)}</body></html>`
 
-  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] })
+  const browser = await launchBrowser()
   try {
     const page = await browser.newPage()
     await page.setContent(html, { waitUntil: 'networkidle0' })

@@ -1,0 +1,102 @@
+service: eria-api
+frameworkVersion: '3'
+
+plugins:
+  - serverless-dotenv-plugin
+
+custom:
+  dotenv:
+    path: .env
+    exclude:
+      - PORT
+      - NODE_ENV
+      - AWS_REGION
+
+package:
+  individually: true
+
+provider:
+  name: aws
+  region: sa-east-1
+  environment:
+    NODE_ENV: production
+    MONGODB_URI: ${env:MONGODB_URI}
+    MONGODB_DB_NAME: ${env:MONGODB_DB_NAME}
+    JWT_SECRET: ${env:JWT_SECRET}
+    JWT_EXPIRES_IN: ${env:JWT_EXPIRES_IN}
+    FREE_QUESTIONS_LIMIT: ${env:FREE_QUESTIONS_LIMIT}
+    RATE_LIMIT_REQUESTS_PER_HOUR: ${env:RATE_LIMIT_REQUESTS_PER_HOUR}
+    RATE_LIMIT_TABLE: eria-rate-limits
+    CORS_ORIGINS: https://eria.ambientapp.cl
+    INTERNAL_API_KEY: ${env:INTERNAL_API_KEY}
+    ANTHROPIC_API_KEY: ${env:ANTHROPIC_API_KEY}
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:UpdateItem
+            - dynamodb:GetItem
+          Resource: arn:aws:dynamodb:sa-east-1:${aws:accountId}:table/eria-rate-limits
+  ecr:
+    images:
+      chatimage:
+        uri: 470725743287.dkr.ecr.sa-east-1.amazonaws.com/serverless-eria-api-dev@sha256:8b7769246aab01143d3c3bbb9c7bb08486d93b4e8d096ed2d7b9df727403a603
+
+functions:
+  # Rutas rápidas (auth, org, historial de chats) — zip tradicional + HTTP API Gateway
+  api:
+    handler: handler.handler
+    runtime: nodejs20.x
+    memorySize: 512
+    timeout: 29
+    package:
+      exclude:
+        - .env
+        - Dockerfile
+        - src/streamHandler.js
+        - node_modules/nodemon/**
+        - node_modules/puppeteer/**
+        - node_modules/puppeteer-core/**
+        - node_modules/@sparticuz/**
+        - scripts/**
+        - corpus/**
+        - generated/**
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: any
+      - httpApi:
+          path: /
+          method: any
+
+  # Chat con streaming + generación de documentos — imagen de contenedor,
+  # Function URL con RESPONSE_STREAM (sin API Gateway: sin buffer, sin 29s de límite)
+  chat:
+    image:
+      name: chatimage
+    architecture: arm64
+    memorySize: 1536
+    timeout: 90
+    environment:
+      ANTHROPIC_API_KEY: ${env:ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${env:OPENAI_API_KEY}
+      S3_BUCKET: ${env:S3_BUCKET}
+      S3_REGION: ${env:S3_REGION}
+      S3_ACCESS_KEY_ID: ${env:S3_ACCESS_KEY_ID}
+      S3_SECRET_ACCESS_KEY: ${env:S3_SECRET_ACCESS_KEY}
+    url:
+      invokeMode: RESPONSE_STREAM
+      cors: false
+
+resources:
+  Resources:
+    # Requisito de AWS desde oct-2025: lambda:InvokeFunction además de
+    # lambda:InvokeFunctionUrl para que la Function URL pública (AuthType NONE)
+    # no devuelva 403. Serverless Framework solo agrega el segundo por defecto.
+    ChatLambdaPermissionPublicInvoke:
+      Type: AWS::Lambda::Permission
+      Properties:
+        Action: lambda:InvokeFunction
+        FunctionName: !Ref ChatLambdaFunction
+        Principal: '*'

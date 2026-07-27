@@ -84,22 +84,60 @@ ${body}
 [/NORMATIVA RELEVANTE]`
 }
 
+// Contexto empujado por CarbonApp al completar un período de inventario.
+// null cuando la organización nunca completó un cálculo de huella.
+function buildCarbonBlock(carbonContext) {
+  if (!carbonContext) return null
+
+  const { year, totals, topSources, nonEvaluatedCategories, intensities, previousPeriodComparison } = carbonContext
+
+  const lines = [
+    `Año reportado: ${year}`,
+    `Total: ${totals.total} tCO2e (Alcance 1: ${totals.scope1}, Alcance 2: ${totals.scope2}, Alcance 3: ${totals.scope3})`
+  ]
+
+  if (topSources?.length) {
+    lines.push(`Principales fuentes de emisión: ${topSources.map((s) => `${s.label} (${s.co2e} tCO2e)`).join(', ')}`)
+  }
+  if (intensities?.perEmployee != null) {
+    lines.push(`Intensidad: ${intensities.perEmployee} tCO2e/empleado`)
+  }
+  if (previousPeriodComparison?.previousYear) {
+    const dir = previousPeriodComparison.changePct > 0 ? 'aumentaron' : 'disminuyeron'
+    lines.push(`Respecto a ${previousPeriodComparison.previousYear}, las emisiones ${dir} ${Math.abs(previousPeriodComparison.changePct)}%`)
+  }
+  if (nonEvaluatedCategories?.length) {
+    lines.push(`Categorías Scope 3 no evaluadas: ${nonEvaluatedCategories.map((c) => c.category).join(', ')}`)
+  }
+
+  return `[HUELLA DE CARBONO]
+${lines.join('\n')}
+Fuente: CarbonApp (dentro de AmbientApp). Si el usuario pregunta qué significan estos números,
+explícalo en lenguaje simple (ej. qué es Scope 1/2/3, por qué Scope 3 suele ser el mayor, qué
+implica un aumento o disminución). No inventes normativa de huella de carbono que no conozcas
+con certeza — HuellaChile es un programa voluntario del MMA, no una obligación legal general.
+[/HUELLA DE CARBONO]`
+}
+
 function truncateHistory(messages) {
   if (!messages || messages.length <= MAX_MESSAGES) return messages || []
   return messages.slice(-MAX_MESSAGES)
 }
 
-function buildPrompt({ org, session, chunks, userMessage }) {
+function buildPrompt({ org, session, chunks, userMessage, carbonContext }) {
   const empresaBlock = buildEmpresaBlock(org, session)
   const normativaBlock = buildNormativaBlock(chunks)
+  const carbonBlock = buildCarbonBlock(carbonContext)
 
   const history = truncateHistory(session?.messages).map((m) => ({
     role: m.role,
     content: m.content
   }))
 
+  const contextBlocks = [empresaBlock, carbonBlock, normativaBlock].filter(Boolean).join('\n\n')
+
   const messages = [
-    { role: 'user', content: `${empresaBlock}\n\n${normativaBlock}` },
+    { role: 'user', content: contextBlocks },
     { role: 'assistant', content: 'Entendido. Estoy listo para ayudarte.' },
     ...history,
     { role: 'user', content: userMessage }
